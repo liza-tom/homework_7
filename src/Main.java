@@ -63,19 +63,19 @@ public class Main {
         int minute = 0;
         int overheats = 0;
         while (charge <= 100){
-            minute++;
+            ++minute;
             if (minute % 10 == 0){
                 overheats++;
                 System.out.println("Устройство перегрелось");
             }
-            if (minute % 10 < 2){
-                continue;
-            }
-            charge += 2;
             if (overheats > 3){
                 System.out.println("Досрочное завершение зарядки");
                 break;
             }
+            if (minute % 10 < 2 && minute != 1){
+                continue;
+            }
+            charge += 2;
         }
         System.out.println("Время зарядки составило " + minute + " минут" + ", заряд " + charge);
     }
